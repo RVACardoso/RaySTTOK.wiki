@@ -2,24 +2,38 @@ Welcome to the RaySTTOK wiki!
 
 # `class RaySTTOK`
 
-   Implements the reconstruction of plasma emissivity profiles for the tokamak ISTTOK using a transposed convolutional neural network trained with synthetic data. Its initialization does not require any argument.
+Allows easy ray-tracing simulations within the environment of ISTTOK's tomography system. It implements several possible radiation sources and allows the simulation of their corresponding detector measurements.
 
-* ## `plot_test_detectors()`
+### &nbsp;&nbsp;&nbsp;&nbsp;  Parameters: 
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   **reflections** (bool) - True if the simulation should take into account reflections in the vessel's inner   walls, False otherwise. Default is True.
 
-   Plots a given test set of top and outer cameras' detector measurements.
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  **pixel_samples** (int) - Number of samples per pixel used for the Monte-Carlo integral computation.  Default is 2000.
 
-   ### Parameters: 
-     **test_idx** (int) - Number between 0 and 255 indicating the index of the desired set of detector measurements.
+* ## `check_scene()`
+
+   Uses Raysect's pinhole camera to display the current simulation environment. It is very useful during the positioning of the simulated objects.
                    
-* ## `reconstruct_test_detectors()`
+* ## `add_isttok()`
 
-   Reconstructs the emissivity profile corresponding to a given test set of top and outer cameras' detector measurements.
+   Adds ISTTOK's vessel, top and outer pinhole cameras, and the 32 tomography detectors to the simulation environment. It is called by the constructor.
+
+* ## `place_source()`
+
+   Abstract method that allows easy placement of any desired radiation source into the simulation environment.
+
+* ## `place_lamp()`
+
+   Adds a cylindrical lamp with 4.1mm of diameter to the simulation environment. The lamp's position inside the vessel can be customized.
 
    ### Parameters: 
-     **test_idx** (int) - Number between 0 and 255 indicating the index of the desired set of detector measurements.
-   ### Returns: 
-     * **pred_tomogram** (numpy.ndarray) - Predicted emissivity profile.
-     * **pred_detect** (numpy.ndarray) - Detector measurements corresponding to the predicted emissivity profile.
+     * **radius** (float) - Distance between the lamp's position and the center of the vessel in meters.
+     * **angle** (int) - Angle in degrees between the lamp's position and the positive xx semi-axis.
+
+
+
+
+
+
 
 * ## `reconstruct_profile()`
 
