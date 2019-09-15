@@ -78,16 +78,16 @@ Allows easy ray-tracing simulations within the environment of ISTTOK's tomograph
    Discretizes the vessel's cross-section into a grid and computes ISTTOK's projection matrix by simulating the effects that each grid pixel has on the detectors.
 
    ### Parameters: 
-         * **pixel_side** (int) - Lenght of the grid's side. The vessel's cross-section is discretized into a pixel_side x pixel_side grid.
-         * **out_file** (string) - Name of the file where the projection matrix should be saved.
+   * **pixel_side** (int) - Lenght of the grid's side. The vessel's cross-section is discretized into a pixel_side x pixel_side grid.
+   * **out_file** (string) - Name of the file where the projection matrix should be saved.
 
 * ## `plot_line_matrix()`
 
     Plots a line of the projection matrix. Each line of this matrix corresponds to effects that each pixel has on a specific detector. Thus, the present plot shows the viewing geometries for each detector.
 
    ### Parameters: 
-         * **line** (int) - Number of the detector. From 0 to 31, with 0-15 corresponding to the top camera and 16 to 31 to the outer camera.
-         * **mat_file** (string) - Name of file where the projection matrix is saved. This file should have extension ".npy".
+   * **line** (int) - Number of the detector. From 0 to 31, with 0-15 corresponding to the top camera and 16 to 31 to the outer camera.
+   * **mat_file** (string) - Name of file where the projection matrix is saved. This file should have extension ".npy".
 
 * ## `show_plots()`
 
